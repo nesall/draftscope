@@ -10,7 +10,7 @@
 
 namespace draftscope::core {
 
-  Document ingest_text(std::string_view raw_text,
+  IngestedDocument ingest_text(std::string_view raw_text,
     std::string_view source_name,
     std::string_view source_format) {
     Document doc;
@@ -94,15 +94,18 @@ namespace draftscope::core {
         });
     }
 
-    return doc;
+    return IngestedDocument{ std::move(doc),{} };
   }
 
-  Document ingest_file(const std::filesystem::path &path) {
+  IngestedDocument ingest_file(const std::filesystem::path &path) {
     std::string ext = normalize_word(Engine::utf8_from_path(path.extension()));
-    if (ext == ".docx" || ext == ".doc" || ext == ".pdf" || ext == ".odt" || ext == ".rtf") {
+    if (ext == ".docx") {
+      return ingest_docx(path);
+    }
+    if (ext == ".doc" || ext == ".pdf" || ext == ".odt" || ext == ".rtf") {
       throw std::runtime_error(
         "Unsupported format '" + ext +
-        "'. Milestone 1 supports .txt and .md files (DOCX support is planned for Milestone 2).");
+        "'. DraftScope supports .txt, .md, and .docx files.");
     }
 
     std::ifstream in(path, std::ios::binary);

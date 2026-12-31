@@ -19,53 +19,53 @@ namespace fs = std::filesystem;
 
 namespace {
 
-std::string read_binary(const fs::path& p) {
-  std::ifstream in(p, std::ios::binary);
-  if (!in) {
-    throw std::runtime_error("Cannot open file: " + p.string());
+  std::string read_binary(const fs::path &p) {
+    std::ifstream in(p, std::ios::binary);
+    if (!in) {
+      throw std::runtime_error("Cannot open file: " + p.string());
+    }
+    std::ostringstream ss;
+    ss << in.rdbuf();
+    return ss.str();
   }
-  std::ostringstream ss;
-  ss << in.rdbuf();
-  return ss.str();
-}
 
-void write_binary(const fs::path& p, const std::string& data) {
-  std::ofstream out(p, std::ios::binary | std::ios::trunc);
-  if (!out) {
-    throw std::runtime_error("Cannot write file: " + p.string());
+  void write_binary(const fs::path &p, const std::string &data) {
+    std::ofstream out(p, std::ios::binary | std::ios::trunc);
+    if (!out) {
+      throw std::runtime_error("Cannot write file: " + p.string());
+    }
+    out.write(data.data(), static_cast<std::streamsize>(data.size()));
   }
-  out.write(data.data(), static_cast<std::streamsize>(data.size()));
-}
 
-int run_cli_analyze(const std::string& cli_exe,
-                    const fs::path& input_file,
-                    const fs::path& output_file) {
-  const std::string in_s = input_file.string();
-  const std::string out_s = output_file.string();
-  const char* cmd[] = {
-    cli_exe.c_str(),
-    "analyze",
-    in_s.c_str(),
-    "--pretty",
-    "-o",
-    out_s.c_str(),
-    nullptr
-  };
+  int run_cli_analyze(const std::string &cli_exe,
+    const fs::path &input_file,
+    const fs::path &output_file) {
+    const std::string in_s = input_file.string();
+    const std::string out_s = output_file.string();
+    const char *cmd[] = {
+      cli_exe.c_str(),
+      "analyze",
+      in_s.c_str(),
+      "--pretty",
+      "-o",
+      out_s.c_str(),
+      nullptr
+    };
 
-  subprocess_s proc{};
-  if (subprocess_create(cmd, subprocess_option_inherit_environment, &proc) != 0) {
-    std::cerr << "[FAIL] Failed to launch CLI: " << cli_exe << "\n";
-    return -1;
+    subprocess_s proc{};
+    if (subprocess_create(cmd, subprocess_option_inherit_environment, &proc) != 0) {
+      std::cerr << "[FAIL] Failed to launch CLI: " << cli_exe << "\n";
+      return -1;
+    }
+    int exit_code = -1;
+    subprocess_join(&proc, &exit_code);
+    subprocess_destroy(&proc);
+    return exit_code;
   }
-  int exit_code = -1;
-  subprocess_join(&proc, &exit_code);
-  subprocess_destroy(&proc);
-  return exit_code;
-}
 
 } // namespace
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
   if (argc < 3) {
     std::cerr << "Usage: draftscope_golden_tests <draftscope_cli> <tests_dir>\n";
     return 2;
@@ -78,14 +78,15 @@ int main(int argc, char* argv[]) {
   const fs::path temp_dir = fs::temp_directory_path() / "draftscope_golden_test";
   fs::create_directories(temp_dir);
 
-  const std::array<std::string, 3> fixtures = {
+  const std::array<std::string, 4> fixtures = {
     "01_plain_prose.txt",
     "02_markdown_chapters.md",
     "03_unicode_edge_cases.txt",
+    "04_sample_manuscript.docx",
   };
 
   int failures = 0;
-  for (const auto& name : fixtures) {
+  for (const auto &name : fixtures) {
     const fs::path input_path = fixtures_dir / name;
     const fs::path golden_path = golden_dir / (name + ".golden.json");
     const fs::path actual_path = temp_dir / (name + ".actual.json");
@@ -107,7 +108,7 @@ int main(int argc, char* argv[]) {
     const std::string actual = read_binary(actual_path);
     if (expected != actual) {
       std::cerr << "[FAIL] Golden mismatch for " << name
-                << " (expected " << expected.size() << " bytes, got " << actual.size() << " bytes)\n";
+        << " (expected " << expected.size() << " bytes, got " << actual.size() << " bytes)\n";
       ++failures;
     } else {
       std::cout << "[PASS] " << name << " (" << actual.size() << " bytes identical)\n";

@@ -7,7 +7,7 @@
 
 namespace draftscope {
 
-  inline constexpr const char *kSchemaVersion = "1.0.0";
+  inline constexpr const char *kSchemaVersion = "1.1.0";
 
   struct TextSpan {
     uint32_t byte_start = 0;
@@ -32,6 +32,23 @@ namespace draftscope {
     SingleNewline,
   };
 
+  enum class QuoteStyle : uint8_t {
+    Double,
+    Single,
+  };
+
+  struct DialogueConfig {
+    bool enabled = true;
+    QuoteStyle quote_style = QuoteStyle::Double;
+    uint32_t rolling_window_words = 250;
+    uint32_t rolling_step_words = 100;
+    bool detect_attribution_adverbs = true;
+  };
+
+  struct ReadabilityConfig {
+    bool enabled = true;
+  };
+
   struct RepetitionConfig {
     bool enabled = true;
     uint32_t proximity_window_words = 50;
@@ -51,6 +68,8 @@ namespace draftscope {
     bool include_tokens = false;
     std::vector<uint32_t> manual_chapter_paragraph_indices;
     RepetitionConfig repetition;
+    DialogueConfig dialogue;
+    ReadabilityConfig readability;
   };
 
 } // namespace draftscope

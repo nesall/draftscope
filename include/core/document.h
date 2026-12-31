@@ -44,6 +44,7 @@ namespace draftscope {
     uint32_t sentence_end = 0;
     uint32_t word_count = 0;
     bool is_heading = false;
+    bool is_scene_break = false;
   };
 
   struct Chapter {

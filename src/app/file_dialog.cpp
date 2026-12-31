@@ -20,7 +20,7 @@ namespace draftscope {
     auto selection = pfd::open_file(
       "Open Manuscript",
       "",
-      { "Manuscripts (*.txt, *.md)", "*.txt *.md *.markdown", "All Files", "*" },
+      { "Manuscripts (*.txt, *.md, *.docx)", "*.txt *.md *.markdown *.docx", "All Files", "*" },
       pfd::opt::none
     ).result();
 

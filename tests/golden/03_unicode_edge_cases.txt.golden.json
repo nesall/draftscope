@@ -1,4 +1,67 @@
 {
+  "dialogue": {
+    "attribution_verbs": [
+      {
+        "count": 1,
+        "per_1000_dialogue_words": 250.0,
+        "verb": "whispered"
+      }
+    ],
+    "dialogue_adverb_count": 0,
+    "dialogue_span_count": 1,
+    "dialogue_word_count": 4,
+    "dialogue_word_percent": 14.2857,
+    "narrative_word_count": 24,
+    "rolling_windows": [
+      {
+        "chapter_idx": 0,
+        "dialogue_percent": 14.2857,
+        "dialogue_word_count": 4,
+        "end_word_idx": 28,
+        "span": {
+          "byte_end": 178,
+          "byte_start": 0,
+          "char_end": 164,
+          "char_start": 0,
+          "utf16_end": 165,
+          "utf16_start": 0
+        },
+        "start_word_idx": 0,
+        "total_word_count": 28,
+        "window_index": 0
+      }
+    ],
+    "spans": [
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": {
+          "byte_end": 135,
+          "byte_start": 126,
+          "char_end": 124,
+          "char_start": 115,
+          "utf16_end": 125,
+          "utf16_start": 116
+        },
+        "attribution_verb": "whispered",
+        "chapter_idx": 0,
+        "id": "dlg-s-0001",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 1,
+        "span": {
+          "byte_end": 118,
+          "byte_start": 88,
+          "char_end": 108,
+          "char_start": 80,
+          "utf16_end": 109,
+          "utf16_start": 81
+        },
+        "uncertain": false,
+        "word_count": 4
+      }
+    ],
+    "uncertain_span_count": 0
+  },
   "document": {
     "chapters": [
       {
@@ -25,6 +88,7 @@
         "chapter_idx": 0,
         "id": 0,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 1,
         "sentence_start": 0,
         "span": {
@@ -41,6 +105,7 @@
         "chapter_idx": 0,
         "id": 1,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 3,
         "sentence_start": 1,
         "span": {
@@ -405,10 +470,20 @@
   ],
   "meta": {
     "config": {
+      "dialogue": {
+        "detect_attribution_adverbs": true,
+        "enabled": true,
+        "quote_style": "double",
+        "rolling_step_words": 100,
+        "rolling_window_words": 250
+      },
       "filter_stop_words_in_top_words": true,
       "include_tokens": false,
       "manual_chapter_paragraph_indices": [],
       "paragraph_mode": "auto",
+      "readability": {
+        "enabled": true
+      },
       "repetition": {
         "detect_phrases": true,
         "enabled": true,
@@ -424,8 +499,8 @@
     },
     "engine_version": "0.1.0",
     "lexicon_version": "none",
-    "rules_hash": "8c08bfe4ebec36b2c47e0cb6e26a371d5149595add77cefbb552160d88abceaf",
-    "schema_version": "1.0.0"
+    "rules_hash": "10e6176d5f23b76eac080f898a0e637dde2e901ea94b8b9dcc65b9ba1bc01d81",
+    "schema_version": "1.1.0"
   },
   "repetition_clusters": [
     {
@@ -478,13 +553,17 @@
       "term": "the warm café"
     }
   ],
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "stats": {
     "chapters": [
       {
         "chapter_id": 0,
+        "dialogue_word_count": 4,
+        "dialogue_word_percent": 14.2857,
         "finding_count": 9,
         "findings_per_1000_words": 321.4286,
+        "flesch_kincaid_grade": 5.3286,
+        "flesch_reading_ease": 73.4831,
         "mean_sentence_length": 9.3333,
         "median_sentence_length": 8.0,
         "paragraph_count": 2,
@@ -529,6 +608,35 @@
       },
       "unique_word_count": 19,
       "word_count": 28
+    },
+    "readability": {
+      "chapters": [
+        {
+          "chapter_id": 0,
+          "metrics": {
+            "avg_sentence_length": 9.3333,
+            "avg_syllables_per_word": 1.4643,
+            "flesch_kincaid_grade": 5.3286,
+            "flesch_reading_ease": 73.4831,
+            "sentence_count": 3,
+            "syllable_count": 41,
+            "valid": true,
+            "word_count": 28
+          },
+          "title": "Full Manuscript"
+        }
+      ],
+      "disclaimer": "Readability scores are proxies for surface textual complexity (sentence length and syllable density), not measures of literary quality.",
+      "global": {
+        "avg_sentence_length": 9.3333,
+        "avg_syllables_per_word": 1.4643,
+        "flesch_kincaid_grade": 5.3286,
+        "flesch_reading_ease": 73.4831,
+        "sentence_count": 3,
+        "syllable_count": 41,
+        "valid": true,
+        "word_count": 28
+      }
     },
     "top_words": [
       {

@@ -21,6 +21,7 @@ namespace draftscope {
 
     static std::filesystem::path path_from_utf8(std::string_view utf8_path);
     static std::string utf8_from_path(const std::filesystem::path &path);
+    static uint32_t count_syllables(std::string_view word);
 
     static nlohmann::json to_json(const AnalysisReport &report);
     static AnalysisConfig config_from_json(const nlohmann::json &j);

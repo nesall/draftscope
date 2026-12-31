@@ -102,7 +102,7 @@ namespace draftscope::core {
     std::vector<std::pair<uint32_t, uint32_t>> para_lens;
     uint32_t prose_paras = 0;
     for (const Paragraph &p : doc.paragraphs) {
-      if (!p.is_heading) {
+      if (!p.is_heading && !p.is_scene_break) {
         ++prose_paras;
         para_lens.emplace_back(p.id, p.word_count);
       }
@@ -128,7 +128,7 @@ namespace draftscope::core {
 
       uint32_t ch_prose_paras = 0;
       for (uint32_t p = ch.paragraph_start; p < ch.paragraph_end; ++p) {
-        if (!doc.paragraphs[p].is_heading) {
+        if (!doc.paragraphs[p].is_heading && !doc.paragraphs[p].is_scene_break) {
           ++ch_prose_paras;
         }
       }

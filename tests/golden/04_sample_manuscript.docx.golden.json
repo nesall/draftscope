@@ -1,0 +1,1224 @@
+{
+  "dialogue": {
+    "attribution_verbs": [
+      {
+        "count": 1,
+        "per_1000_dialogue_words": 28.5714,
+        "verb": "asked"
+      },
+      {
+        "count": 1,
+        "per_1000_dialogue_words": 28.5714,
+        "verb": "whispered"
+      }
+    ],
+    "dialogue_adverb_count": 2,
+    "dialogue_span_count": 5,
+    "dialogue_word_count": 35,
+    "dialogue_word_percent": 46.0526,
+    "narrative_word_count": 41,
+    "rolling_windows": [
+      {
+        "chapter_idx": 0,
+        "dialogue_percent": 46.0526,
+        "dialogue_word_count": 35,
+        "end_word_idx": 76,
+        "span": {
+          "byte_end": 507,
+          "byte_start": 17,
+          "char_end": 487,
+          "char_start": 17,
+          "utf16_end": 487,
+          "utf16_start": 17
+        },
+        "start_word_idx": 0,
+        "total_word_count": 76,
+        "window_index": 0
+      }
+    ],
+    "spans": [
+      {
+        "adverb": "softly",
+        "adverb_span": {
+          "byte_end": 217,
+          "byte_start": 211,
+          "char_end": 211,
+          "char_start": 205,
+          "utf16_end": 211,
+          "utf16_start": 205
+        },
+        "attribution_span": {
+          "byte_end": 210,
+          "byte_start": 201,
+          "char_end": 204,
+          "char_start": 195,
+          "utf16_end": 204,
+          "utf16_start": 195
+        },
+        "attribution_verb": "whispered",
+        "chapter_idx": 0,
+        "id": "dlg-s-0001",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 2,
+        "span": {
+          "byte_end": 195,
+          "byte_start": 174,
+          "char_end": 189,
+          "char_start": 172,
+          "utf16_end": 189,
+          "utf16_start": 172
+        },
+        "uncertain": false,
+        "word_count": 3
+      },
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": null,
+        "attribution_verb": null,
+        "chapter_idx": 0,
+        "id": "dlg-s-0002",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 2,
+        "span": {
+          "byte_end": 268,
+          "byte_start": 219,
+          "char_end": 258,
+          "char_start": 213,
+          "utf16_end": 258,
+          "utf16_start": 213
+        },
+        "uncertain": false,
+        "word_count": 8
+      },
+      {
+        "adverb": "quietly",
+        "adverb_span": {
+          "byte_end": 309,
+          "byte_start": 302,
+          "char_end": 295,
+          "char_start": 288,
+          "utf16_end": 295,
+          "utf16_start": 288
+        },
+        "attribution_span": {
+          "byte_end": 301,
+          "byte_start": 296,
+          "char_end": 287,
+          "char_start": 282,
+          "utf16_end": 287,
+          "utf16_start": 282
+        },
+        "attribution_verb": "asked",
+        "chapter_idx": 0,
+        "id": "dlg-s-0003",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 3,
+        "span": {
+          "byte_end": 290,
+          "byte_start": 270,
+          "char_end": 276,
+          "char_start": 260,
+          "utf16_end": 276,
+          "utf16_start": 260
+        },
+        "uncertain": false,
+        "word_count": 4
+      },
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": null,
+        "attribution_verb": null,
+        "chapter_idx": 1,
+        "id": "dlg-s-0004",
+        "multi_paragraph_continuation": true,
+        "paragraph_idx": 5,
+        "span": {
+          "byte_end": 421,
+          "byte_start": 361,
+          "char_end": 405,
+          "char_start": 347,
+          "utf16_end": 405,
+          "utf16_start": 347
+        },
+        "uncertain": false,
+        "word_count": 10
+      },
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": null,
+        "attribution_verb": null,
+        "chapter_idx": 1,
+        "id": "dlg-s-0005",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 6,
+        "span": {
+          "byte_end": 490,
+          "byte_start": 423,
+          "char_end": 470,
+          "char_start": 407,
+          "utf16_end": 470,
+          "utf16_start": 407
+        },
+        "uncertain": false,
+        "word_count": 10
+      }
+    ],
+    "uncertain_span_count": 0
+  },
+  "document": {
+    "chapters": [
+      {
+        "auto_detected": true,
+        "id": 0,
+        "paragraph_end": 4,
+        "paragraph_start": 0,
+        "sentence_end": 5,
+        "sentence_start": 0,
+        "span": {
+          "byte_end": 340,
+          "byte_start": 0,
+          "char_end": 326,
+          "char_start": 0,
+          "utf16_end": 326,
+          "utf16_start": 0
+        },
+        "title": "Arrival at Dawn",
+        "word_count": 53
+      },
+      {
+        "auto_detected": true,
+        "id": 1,
+        "paragraph_end": 7,
+        "paragraph_start": 4,
+        "sentence_end": 8,
+        "sentence_start": 5,
+        "span": {
+          "byte_end": 508,
+          "byte_start": 342,
+          "char_end": 488,
+          "char_start": 328,
+          "utf16_end": 488,
+          "utf16_start": 328
+        },
+        "title": "The Second Letter",
+        "word_count": 23
+      }
+    ],
+    "paragraphs": [
+      {
+        "chapter_idx": 0,
+        "id": 0,
+        "is_heading": true,
+        "is_scene_break": false,
+        "sentence_end": 0,
+        "sentence_start": 0,
+        "span": {
+          "byte_end": 15,
+          "byte_start": 0,
+          "char_end": 15,
+          "char_start": 0,
+          "utf16_end": 15,
+          "utf16_start": 0
+        },
+        "word_count": 0
+      },
+      {
+        "chapter_idx": 0,
+        "id": 1,
+        "is_heading": false,
+        "is_scene_break": false,
+        "sentence_end": 2,
+        "sentence_start": 0,
+        "span": {
+          "byte_end": 172,
+          "byte_start": 17,
+          "char_end": 170,
+          "char_start": 17,
+          "utf16_end": 170,
+          "utf16_start": 17
+        },
+        "word_count": 27
+      },
+      {
+        "chapter_idx": 0,
+        "id": 2,
+        "is_heading": false,
+        "is_scene_break": false,
+        "sentence_end": 4,
+        "sentence_start": 2,
+        "span": {
+          "byte_end": 268,
+          "byte_start": 174,
+          "char_end": 258,
+          "char_start": 172,
+          "utf16_end": 258,
+          "utf16_start": 172
+        },
+        "word_count": 14
+      },
+      {
+        "chapter_idx": 0,
+        "id": 3,
+        "is_heading": false,
+        "is_scene_break": false,
+        "sentence_end": 5,
+        "sentence_start": 4,
+        "span": {
+          "byte_end": 340,
+          "byte_start": 270,
+          "char_end": 326,
+          "char_start": 260,
+          "utf16_end": 326,
+          "utf16_start": 260
+        },
+        "word_count": 12
+      },
+      {
+        "chapter_idx": 1,
+        "id": 4,
+        "is_heading": true,
+        "is_scene_break": false,
+        "sentence_end": 5,
+        "sentence_start": 5,
+        "span": {
+          "byte_end": 359,
+          "byte_start": 342,
+          "char_end": 345,
+          "char_start": 328,
+          "utf16_end": 345,
+          "utf16_start": 328
+        },
+        "word_count": 0
+      },
+      {
+        "chapter_idx": 1,
+        "id": 5,
+        "is_heading": false,
+        "is_scene_break": false,
+        "sentence_end": 6,
+        "sentence_start": 5,
+        "span": {
+          "byte_end": 421,
+          "byte_start": 361,
+          "char_end": 405,
+          "char_start": 347,
+          "utf16_end": 405,
+          "utf16_start": 347
+        },
+        "word_count": 10
+      },
+      {
+        "chapter_idx": 1,
+        "id": 6,
+        "is_heading": false,
+        "is_scene_break": false,
+        "sentence_end": 8,
+        "sentence_start": 6,
+        "span": {
+          "byte_end": 508,
+          "byte_start": 423,
+          "char_end": 488,
+          "char_start": 407,
+          "utf16_end": 488,
+          "utf16_start": 407
+        },
+        "word_count": 13
+      }
+    ],
+    "sentences": [
+      {
+        "chapter_idx": 0,
+        "id": 0,
+        "paragraph_idx": 1,
+        "span": {
+          "byte_end": 96,
+          "byte_start": 17,
+          "char_end": 96,
+          "char_start": 17,
+          "utf16_end": 96,
+          "utf16_start": 17
+        },
+        "token_end": 19,
+        "token_start": 3,
+        "word_count": 15
+      },
+      {
+        "chapter_idx": 0,
+        "id": 1,
+        "paragraph_idx": 1,
+        "span": {
+          "byte_end": 172,
+          "byte_start": 97,
+          "char_end": 170,
+          "char_start": 97,
+          "utf16_end": 170,
+          "utf16_start": 97
+        },
+        "token_end": 34,
+        "token_start": 19,
+        "word_count": 12
+      },
+      {
+        "chapter_idx": 0,
+        "id": 2,
+        "paragraph_idx": 2,
+        "span": {
+          "byte_end": 218,
+          "byte_start": 174,
+          "char_end": 212,
+          "char_start": 172,
+          "utf16_end": 212,
+          "utf16_start": 172
+        },
+        "token_end": 44,
+        "token_start": 34,
+        "word_count": 6
+      },
+      {
+        "chapter_idx": 0,
+        "id": 3,
+        "paragraph_idx": 2,
+        "span": {
+          "byte_end": 268,
+          "byte_start": 219,
+          "char_end": 258,
+          "char_start": 213,
+          "utf16_end": 258,
+          "utf16_start": 213
+        },
+        "token_end": 55,
+        "token_start": 44,
+        "word_count": 8
+      },
+      {
+        "chapter_idx": 0,
+        "id": 4,
+        "paragraph_idx": 3,
+        "span": {
+          "byte_end": 340,
+          "byte_start": 270,
+          "char_end": 326,
+          "char_start": 260,
+          "utf16_end": 326,
+          "utf16_start": 260
+        },
+        "token_end": 72,
+        "token_start": 55,
+        "word_count": 12
+      },
+      {
+        "chapter_idx": 1,
+        "id": 5,
+        "paragraph_idx": 5,
+        "span": {
+          "byte_end": 421,
+          "byte_start": 361,
+          "char_end": 405,
+          "char_start": 347,
+          "utf16_end": 405,
+          "utf16_start": 347
+        },
+        "token_end": 87,
+        "token_start": 75,
+        "word_count": 10
+      },
+      {
+        "chapter_idx": 1,
+        "id": 6,
+        "paragraph_idx": 6,
+        "span": {
+          "byte_end": 490,
+          "byte_start": 423,
+          "char_end": 470,
+          "char_start": 407,
+          "utf16_end": 470,
+          "utf16_start": 407
+        },
+        "token_end": 100,
+        "token_start": 87,
+        "word_count": 10
+      },
+      {
+        "chapter_idx": 1,
+        "id": 7,
+        "paragraph_idx": 6,
+        "span": {
+          "byte_end": 508,
+          "byte_start": 491,
+          "char_end": 488,
+          "char_start": 471,
+          "utf16_end": 488,
+          "utf16_start": 471
+        },
+        "token_end": 104,
+        "token_start": 100,
+        "word_count": 3
+      }
+    ],
+    "source_format": "docx",
+    "source_name": "04_sample_manuscript.docx",
+    "text": "Arrival at Dawn\n\nThe cold fog drifted past the oak door while Maya waited with her worn satchel. Moments later, the oak door creaked open—revealing Owen on the threshold.\n\n“You came alone,” Maya whispered softly. “Did anyone follow you through the cold fog?”\n\n“No one saw me,” Owen asked quietly, glancing down the quiet lane.\n\nThe Second Letter\n\n“Read the first line carefully before we leave the harbor.\n\n“The second paragraph carries the seal and the departure time.” Maya nodded once.",
+    "warnings": []
+  },
+  "findings": [
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0001",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 38,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 38,
+        "n": 3,
+        "occurrence_index": 1,
+        "term": "the cold fog",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 1 of 2 for 3-word phrase 'the cold fog' (nearest repeat starts 38 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0001",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the cold fog' repeated 2x within 150 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 0,
+      "severity": "warning",
+      "span": {
+        "byte_end": 29,
+        "byte_start": 17,
+        "char_end": 29,
+        "char_start": 17,
+        "utf16_end": 29,
+        "utf16_start": 17
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0002",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 12,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 12,
+        "n": 3,
+        "occurrence_index": 1,
+        "term": "the oak door",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 1 of 2 for 3-word phrase 'the oak door' (nearest repeat starts 12 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0002",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the oak door' repeated 2x within 150 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 0,
+      "severity": "warning",
+      "span": {
+        "byte_end": 55,
+        "byte_start": 43,
+        "char_end": 55,
+        "char_start": 43,
+        "utf16_end": 55,
+        "utf16_start": 43
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0003",
+      "details": {
+        "cluster_count": 3,
+        "distance_next_words": 21,
+        "distance_prev_words": null,
+        "global_count": 3,
+        "min_distance_words": 21,
+        "occurrence_index": 1,
+        "term": "maya",
+        "window_words": 50
+      },
+      "explanation": "Occurrence 1 of 3 in a local echo cluster of 'maya' (nearest repeat is 21 words away; window: 50 words; global manuscript count: 3).",
+      "id": "rep-0003",
+      "kind": "word_echo",
+      "label": "'maya' repeated 3x within 50 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 0,
+      "severity": "warning",
+      "span": {
+        "byte_end": 66,
+        "byte_start": 62,
+        "char_end": 66,
+        "char_start": 62,
+        "utf16_end": 66,
+        "utf16_start": 62
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0002",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 12,
+        "global_count": 2,
+        "min_distance_words": 12,
+        "n": 3,
+        "occurrence_index": 2,
+        "term": "the oak door",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 2 of 2 for 3-word phrase 'the oak door' (nearest repeat starts 12 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0004",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the oak door' repeated 2x within 150 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 1,
+      "severity": "warning",
+      "span": {
+        "byte_end": 124,
+        "byte_start": 112,
+        "char_end": 124,
+        "char_start": 112,
+        "utf16_end": 124,
+        "utf16_start": 112
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0004",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 22,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 22,
+        "occurrence_index": 1,
+        "term": "owen",
+        "window_words": 50
+      },
+      "explanation": "Occurrence 1 of 2 in a local echo cluster of 'owen' (nearest repeat is 22 words away; window: 50 words; global manuscript count: 2).",
+      "id": "rep-0005",
+      "kind": "word_echo",
+      "label": "'owen' repeated 2x within 50 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 1,
+      "severity": "notice",
+      "span": {
+        "byte_end": 154,
+        "byte_start": 150,
+        "char_end": 152,
+        "char_start": 148,
+        "utf16_end": 152,
+        "utf16_start": 148
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0003",
+      "details": {
+        "cluster_count": 3,
+        "distance_next_words": 43,
+        "distance_prev_words": 21,
+        "global_count": 3,
+        "min_distance_words": 21,
+        "occurrence_index": 2,
+        "term": "maya",
+        "window_words": 50
+      },
+      "explanation": "Occurrence 2 of 3 in a local echo cluster of 'maya' (nearest repeat is 21 words away; window: 50 words; global manuscript count: 3).",
+      "id": "rep-0006",
+      "kind": "word_echo",
+      "label": "'maya' repeated 3x within 50 words",
+      "paragraph_idx": 2,
+      "sentence_idx": 2,
+      "severity": "warning",
+      "span": {
+        "byte_end": 200,
+        "byte_start": 196,
+        "char_end": 194,
+        "char_start": 190,
+        "utf16_end": 194,
+        "utf16_start": 190
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "dialogue",
+      "chapter_idx": 0,
+      "cluster_id": "",
+      "details": {
+        "adverb": "softly",
+        "attribution_verb": "whispered",
+        "dialogue_span_id": "dlg-s-0001",
+        "rule": "attribution_ly_heuristic"
+      },
+      "explanation": "Detected 'softly' near attribution verb 'whispered' using the -ly attribution-proximity heuristic (pre-POS-tagger rule; non-adverb -ly exceptions filtered).",
+      "id": "dlg-0001",
+      "kind": "dialogue_adverb",
+      "label": "Dialogue adverb 'softly' with 'whispered'",
+      "paragraph_idx": 2,
+      "sentence_idx": 2,
+      "severity": "notice",
+      "span": {
+        "byte_end": 217,
+        "byte_start": 211,
+        "char_end": 211,
+        "char_start": 205,
+        "utf16_end": 211,
+        "utf16_start": 205
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0001",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 38,
+        "global_count": 2,
+        "min_distance_words": 38,
+        "n": 3,
+        "occurrence_index": 2,
+        "term": "the cold fog",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 2 of 2 for 3-word phrase 'the cold fog' (nearest repeat starts 38 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0007",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the cold fog' repeated 2x within 150 words",
+      "paragraph_idx": 2,
+      "sentence_idx": 3,
+      "severity": "warning",
+      "span": {
+        "byte_end": 264,
+        "byte_start": 252,
+        "char_end": 256,
+        "char_start": 244,
+        "utf16_end": 256,
+        "utf16_start": 244
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0004",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 22,
+        "global_count": 2,
+        "min_distance_words": 22,
+        "occurrence_index": 2,
+        "term": "owen",
+        "window_words": 50
+      },
+      "explanation": "Occurrence 2 of 2 in a local echo cluster of 'owen' (nearest repeat is 22 words away; window: 50 words; global manuscript count: 2).",
+      "id": "rep-0008",
+      "kind": "word_echo",
+      "label": "'owen' repeated 2x within 50 words",
+      "paragraph_idx": 3,
+      "sentence_idx": 4,
+      "severity": "notice",
+      "span": {
+        "byte_end": 295,
+        "byte_start": 291,
+        "char_end": 281,
+        "char_start": 277,
+        "utf16_end": 281,
+        "utf16_start": 277
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "dialogue",
+      "chapter_idx": 0,
+      "cluster_id": "",
+      "details": {
+        "adverb": "quietly",
+        "attribution_verb": "asked",
+        "dialogue_span_id": "dlg-s-0003",
+        "rule": "attribution_ly_heuristic"
+      },
+      "explanation": "Detected 'quietly' near attribution verb 'asked' using the -ly attribution-proximity heuristic (pre-POS-tagger rule; non-adverb -ly exceptions filtered).",
+      "id": "dlg-0002",
+      "kind": "dialogue_adverb",
+      "label": "Dialogue adverb 'quietly' with 'asked'",
+      "paragraph_idx": 3,
+      "sentence_idx": 4,
+      "severity": "notice",
+      "span": {
+        "byte_end": 309,
+        "byte_start": 302,
+        "char_end": 295,
+        "char_start": 288,
+        "utf16_end": 295,
+        "utf16_start": 288
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 1,
+      "cluster_id": "rep-c-0003",
+      "details": {
+        "cluster_count": 3,
+        "distance_next_words": null,
+        "distance_prev_words": 43,
+        "global_count": 3,
+        "min_distance_words": 21,
+        "occurrence_index": 3,
+        "term": "maya",
+        "window_words": 50
+      },
+      "explanation": "Occurrence 3 of 3 in a local echo cluster of 'maya' (nearest repeat is 43 words away; window: 50 words; global manuscript count: 3).",
+      "id": "rep-0009",
+      "kind": "word_echo",
+      "label": "'maya' repeated 3x within 50 words",
+      "paragraph_idx": 6,
+      "sentence_idx": 7,
+      "severity": "warning",
+      "span": {
+        "byte_end": 495,
+        "byte_start": 491,
+        "char_end": 475,
+        "char_start": 471,
+        "utf16_end": 475,
+        "utf16_start": 471
+      },
+      "uncertain": false
+    }
+  ],
+  "meta": {
+    "config": {
+      "dialogue": {
+        "detect_attribution_adverbs": true,
+        "enabled": true,
+        "quote_style": "double",
+        "rolling_step_words": 100,
+        "rolling_window_words": 250
+      },
+      "filter_stop_words_in_top_words": true,
+      "include_tokens": false,
+      "manual_chapter_paragraph_indices": [],
+      "paragraph_mode": "auto",
+      "readability": {
+        "enabled": true
+      },
+      "repetition": {
+        "detect_phrases": true,
+        "enabled": true,
+        "excluded_words": [],
+        "ignore_stop_words": true,
+        "min_word_length": 4,
+        "phrase_max_n": 4,
+        "phrase_min_n": 2,
+        "phrase_window_words": 150,
+        "proximity_window_words": 50
+      },
+      "top_words_limit": 50
+    },
+    "engine_version": "0.1.0",
+    "lexicon_version": "none",
+    "rules_hash": "10e6176d5f23b76eac080f898a0e637dde2e901ea94b8b9dcc65b9ba1bc01d81",
+    "schema_version": "1.1.0"
+  },
+  "repetition_clusters": [
+    {
+      "cluster_id": "rep-c-0001",
+      "finding_ids": [
+        "rep-0001",
+        "rep-0007"
+      ],
+      "global_count": 2,
+      "kind": "phrase_echo",
+      "min_distance_words": 38,
+      "occurrence_count": 2,
+      "term": "the cold fog"
+    },
+    {
+      "cluster_id": "rep-c-0002",
+      "finding_ids": [
+        "rep-0002",
+        "rep-0004"
+      ],
+      "global_count": 2,
+      "kind": "phrase_echo",
+      "min_distance_words": 12,
+      "occurrence_count": 2,
+      "term": "the oak door"
+    },
+    {
+      "cluster_id": "rep-c-0003",
+      "finding_ids": [
+        "rep-0003",
+        "rep-0006",
+        "rep-0009"
+      ],
+      "global_count": 3,
+      "kind": "word_echo",
+      "min_distance_words": 21,
+      "occurrence_count": 3,
+      "term": "maya"
+    },
+    {
+      "cluster_id": "rep-c-0004",
+      "finding_ids": [
+        "rep-0005",
+        "rep-0008"
+      ],
+      "global_count": 2,
+      "kind": "word_echo",
+      "min_distance_words": 22,
+      "occurrence_count": 2,
+      "term": "owen"
+    }
+  ],
+  "schema_version": "1.1.0",
+  "stats": {
+    "chapters": [
+      {
+        "chapter_id": 0,
+        "dialogue_word_count": 15,
+        "dialogue_word_percent": 28.3019,
+        "finding_count": 10,
+        "findings_per_1000_words": 188.6792,
+        "flesch_kincaid_grade": 4.5742,
+        "flesch_reading_ease": 81.1477,
+        "mean_sentence_length": 10.6,
+        "median_sentence_length": 12.0,
+        "paragraph_count": 3,
+        "sentence_count": 5,
+        "title": "Arrival at Dawn",
+        "word_count": 53
+      },
+      {
+        "chapter_id": 1,
+        "dialogue_word_count": 20,
+        "dialogue_word_percent": 86.9565,
+        "finding_count": 1,
+        "findings_per_1000_words": 43.4783,
+        "flesch_kincaid_grade": 5.3565,
+        "flesch_reading_ease": 70.3142,
+        "mean_sentence_length": 7.6667,
+        "median_sentence_length": 10.0,
+        "paragraph_count": 2,
+        "sentence_count": 3,
+        "title": "The Second Letter",
+        "word_count": 23
+      }
+    ],
+    "global": {
+      "byte_count": 508,
+      "chapter_count": 2,
+      "char_count": 488,
+      "paragraph_count": 5,
+      "paragraph_length": {
+        "count": 5,
+        "max": 27,
+        "mean": 15.2,
+        "median": 13.0,
+        "min": 10,
+        "outlier_indices": [
+          1
+        ],
+        "outlier_threshold_high": 17.0,
+        "p10": 10.8,
+        "p25": 12.0,
+        "p75": 14.0,
+        "p90": 21.8,
+        "stddev": 6.0465
+      },
+      "sentence_count": 8,
+      "sentence_length": {
+        "count": 8,
+        "max": 15,
+        "mean": 9.5,
+        "median": 10.0,
+        "min": 3,
+        "outlier_indices": [],
+        "outlier_threshold_high": 18.75,
+        "p10": 5.1,
+        "p25": 7.5,
+        "p75": 12.0,
+        "p90": 12.9,
+        "stddev": 3.5355
+      },
+      "unique_word_count": 58,
+      "word_count": 76
+    },
+    "readability": {
+      "chapters": [
+        {
+          "chapter_id": 0,
+          "metrics": {
+            "avg_sentence_length": 10.6,
+            "avg_syllables_per_word": 1.3585,
+            "flesch_kincaid_grade": 4.5742,
+            "flesch_reading_ease": 81.1477,
+            "sentence_count": 5,
+            "syllable_count": 72,
+            "valid": true,
+            "word_count": 53
+          },
+          "title": "Arrival at Dawn"
+        },
+        {
+          "chapter_id": 1,
+          "metrics": {
+            "avg_sentence_length": 7.6667,
+            "avg_syllables_per_word": 1.5217,
+            "flesch_kincaid_grade": 5.3565,
+            "flesch_reading_ease": 70.3142,
+            "sentence_count": 3,
+            "syllable_count": 35,
+            "valid": true,
+            "word_count": 23
+          },
+          "title": "The Second Letter"
+        }
+      ],
+      "disclaimer": "Readability scores are proxies for surface textual complexity (sentence length and syllable density), not measures of literary quality.",
+      "global": {
+        "avg_sentence_length": 9.5,
+        "avg_syllables_per_word": 1.4079,
+        "flesch_kincaid_grade": 4.7282,
+        "flesch_reading_ease": 78.0846,
+        "sentence_count": 8,
+        "syllable_count": 107,
+        "valid": true,
+        "word_count": 76
+      }
+    },
+    "top_words": [
+      {
+        "count": 3,
+        "per_1000_words": 39.4737,
+        "word": "maya"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 26.3158,
+        "word": "cold"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 26.3158,
+        "word": "door"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 26.3158,
+        "word": "fog"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 26.3158,
+        "word": "oak"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 26.3158,
+        "word": "owen"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "alone"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "anyone"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "asked"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "came"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "carefully"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "carries"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "creaked"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "departure"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "drifted"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "first"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "follow"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "glancing"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "harbor"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "lane"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "later"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "leave"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "line"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "moments"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "nodded"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "one"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "open"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "paragraph"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "past"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "quiet"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "quietly"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "read"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "revealing"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "satchel"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "saw"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "seal"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "second"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "softly"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "threshold"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "time"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "waited"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "whispered"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 13.1579,
+        "word": "worn"
+      }
+    ]
+  }
+}

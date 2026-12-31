@@ -14,6 +14,7 @@ export interface Warning {
 }
 
 export type ParagraphMode = 'auto' | 'blank_line' | 'single_newline';
+export type QuoteStyle = 'double' | 'single';
 
 export interface RepetitionConfig {
   enabled: boolean;
@@ -27,6 +28,18 @@ export interface RepetitionConfig {
   excluded_words: string[];
 }
 
+export interface DialogueConfig {
+  enabled: boolean;
+  quote_style: QuoteStyle;
+  rolling_window_words: number;
+  rolling_step_words: number;
+  detect_attribution_adverbs: boolean;
+}
+
+export interface ReadabilityConfig {
+  enabled: boolean;
+}
+
 export interface AnalysisConfig {
   paragraph_mode: ParagraphMode;
   filter_stop_words_in_top_words: boolean;
@@ -34,6 +47,8 @@ export interface AnalysisConfig {
   include_tokens: boolean;
   manual_chapter_paragraph_indices: number[];
   repetition: RepetitionConfig;
+  dialogue: DialogueConfig;
+  readability: ReadabilityConfig;
 }
 
 export interface Chapter {
@@ -56,6 +71,7 @@ export interface Paragraph {
   sentence_end: number;
   word_count: number;
   is_heading: boolean;
+  is_scene_break: boolean;
 }
 
 export interface Sentence {
@@ -115,6 +131,10 @@ export interface ChapterStats {
   median_sentence_length: number;
   finding_count: number;
   findings_per_1000_words: number;
+  dialogue_word_count: number;
+  dialogue_word_percent: number;
+  flesch_reading_ease: number;
+  flesch_kincaid_grade: number;
 }
 
 export interface WordFrequency {
@@ -125,8 +145,8 @@ export interface WordFrequency {
 
 export interface Finding {
   id: string;
-  analyzer: string;
-  kind: 'word_echo' | 'phrase_echo' | string;
+  analyzer: 'repetition' | 'dialogue' | string;
+  kind: 'word_echo' | 'phrase_echo' | 'dialogue_adverb' | 'dialogue_uncertain' | string;
   severity: 'notice' | 'warning' | string;
   uncertain: boolean;
   label: string;
@@ -149,6 +169,72 @@ export interface RepetitionCluster {
   finding_ids: string[];
 }
 
+export interface DialogueSpan {
+  id: string;
+  chapter_idx: number;
+  paragraph_idx: number;
+  span: TextSpan;
+  word_count: number;
+  multi_paragraph_continuation: boolean;
+  uncertain: boolean;
+  attribution_verb: string | null;
+  attribution_span: TextSpan | null;
+  adverb: string | null;
+  adverb_span: TextSpan | null;
+}
+
+export interface AttributionVerbCount {
+  verb: string;
+  count: number;
+  per_1000_dialogue_words: number;
+}
+
+export interface DialogueWindow {
+  window_index: number;
+  start_word_idx: number;
+  end_word_idx: number;
+  chapter_idx: number;
+  span: TextSpan;
+  dialogue_word_count: number;
+  total_word_count: number;
+  dialogue_percent: number;
+}
+
+export interface DialogueReport {
+  dialogue_span_count: number;
+  uncertain_span_count: number;
+  dialogue_word_count: number;
+  narrative_word_count: number;
+  dialogue_word_percent: number;
+  dialogue_adverb_count: number;
+  attribution_verbs: AttributionVerbCount[];
+  rolling_windows: DialogueWindow[];
+  spans: DialogueSpan[];
+}
+
+export interface ReadabilityMetrics {
+  valid: boolean;
+  word_count: number;
+  sentence_count: number;
+  syllable_count: number;
+  avg_sentence_length: number;
+  avg_syllables_per_word: number;
+  flesch_reading_ease: number;
+  flesch_kincaid_grade: number;
+}
+
+export interface ChapterReadability {
+  chapter_id: number;
+  title: string;
+  metrics: ReadabilityMetrics;
+}
+
+export interface ReadabilityReport {
+  global: ReadabilityMetrics;
+  chapters: ChapterReadability[];
+  disclaimer: string;
+}
+
 export interface ReportMeta {
   engine_version: string;
   schema_version: string;
@@ -165,7 +251,9 @@ export interface AnalysisReport {
     global: GlobalStats;
     chapters: ChapterStats[];
     top_words: WordFrequency[];
+    readability: ReadabilityReport;
   };
+  dialogue: DialogueReport;
   findings: Finding[];
   repetition_clusters: RepetitionCluster[];
 }
@@ -198,6 +286,16 @@ export function createDefaultConfig(): AnalysisConfig {
       phrase_max_n: 4,
       phrase_window_words: 150,
       excluded_words: [],
+    },
+    dialogue: {
+      enabled: true,
+      quote_style: 'double',
+      rolling_window_words: 250,
+      rolling_step_words: 100,
+      detect_attribution_adverbs: true,
+    },
+    readability: {
+      enabled: true,
     },
   };
 }

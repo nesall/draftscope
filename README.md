@@ -1,6 +1,6 @@
 # DraftScope *(Working Title)*
 
-> **Status:** Milestone 1 Complete — End-to-end vertical slice working (TXT/MD ingestion, core stats, close-proximity word & phrase repetition, headless CLI, Svelte 5 desktop inspector, and golden-output CTest suite). Milestones 2 & 3 upcoming.
+> **Status:** Milestone 2 Complete — TXT/MD/DOCX ingestion, core stats, close-proximity repetition (`repetition-v2`), dialogue span state machine (`dialogue-v1`), readability metrics (`readability-v1`), headless CLI, Svelte 5 desktop inspector, and 4-fixture golden-output CTest suite. Milestone 3 upcoming.
 
 A locally deployed, privacy-preserving manuscript analytics application for fiction writers. It measures objective properties of prose, surfaces reproducible linguistic patterns, and lets writers inspect every finding in its original context—without cloud services, accounts, or LLM-based counting.
 

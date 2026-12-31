@@ -132,7 +132,7 @@ namespace draftscope::core {
       return { start, end };
     }
 
-    std::vector<ByteRange> split_paragraphs(std::string_view text, ParagraphMode mode) {
+    std::vector<ByteRange> split_paragraphs(std::string_view text, ParagraphMode mode, bool peel_heading_lines) {
       std::vector<ByteRange> out;
       if (text.empty()) return out;
 
@@ -141,10 +141,10 @@ namespace draftscope::core {
         if (r.start >= r.end) return;
 
         // If a blank-line block starts with a chapter heading line followed by body lines,
-        // peel the heading line off into its own paragraph.
+        // peel the heading line off into its own paragraph (skipped for DOCX to preserve 1:1 indices).
         const std::string_view block = text.substr(r.start, r.end - r.start);
         const size_t first_nl = block.find('\n');
-        if (mode == ParagraphMode::BlankLine && first_nl != std::string_view::npos) {
+        if (peel_heading_lines && mode == ParagraphMode::BlankLine && first_nl != std::string_view::npos) {
           const std::string_view first_line = block.substr(0, first_nl);
           if (match_chapter_heading(first_line).is_heading) {
             ByteRange h = trim_range(text, r.start, r.start + static_cast<uint32_t>(first_nl));
@@ -444,16 +444,31 @@ namespace draftscope::core {
       return is_lowercase_letter(cp);
     }
 
+    bool is_scene_break_tokens(const std::vector<Token> &tokens, uint32_t tok_start, uint32_t tok_end) {
+      if (tok_start >= tok_end) return false;
+      for (uint32_t k = tok_start; k < tok_end; ++k) {
+        if (tokens[k].kind == TokenKind::Word || tokens[k].kind == TokenKind::Number) {
+          return false;
+        }
+      }
+      return true;
+    }
+
   } // namespace
 
-  OffsetIndex build_structure(Document &doc, const AnalysisConfig &config) {
+  OffsetIndex build_structure(Document &doc,
+    const AnalysisConfig &config,
+    const std::vector<uint32_t> &heading_paragraph_hints) {
     OffsetIndex offsets(doc.text);
     if (doc.text.empty()) {
       return offsets;
     }
 
-    const ParagraphMode eff_mode = detect_effective_paragraph_mode(doc.text, config.paragraph_mode);
-    const auto para_ranges = split_paragraphs(doc.text, eff_mode);
+    const bool is_docx = (doc.source_format == "docx");
+    const ParagraphMode eff_mode = (is_docx && config.paragraph_mode == ParagraphMode::Auto)
+      ? ParagraphMode::BlankLine
+      : detect_effective_paragraph_mode(doc.text, config.paragraph_mode);
+    const auto para_ranges = split_paragraphs(doc.text, eff_mode, !is_docx);
     if (para_ranges.empty()) {
       return offsets;
     }
@@ -477,6 +492,7 @@ namespace draftscope::core {
       }
     }
 
+    std::unordered_set<uint32_t> hint_set(heading_paragraph_hints.begin(), heading_paragraph_hints.end());
     bool any_auto_heading = false;
     std::vector<HeadingMatch> heading_matches(doc.paragraphs.size());
     for (uint32_t i = 0; i < static_cast<uint32_t>(doc.paragraphs.size()); ++i) {
@@ -484,6 +500,9 @@ namespace draftscope::core {
       const std::string_view p_text = std::string_view(doc.text).substr(
         p.span.byte_start, p.span.byte_end - p.span.byte_start);
       heading_matches[i] = match_chapter_heading(p_text);
+      if (!heading_matches[i].is_heading && hint_set.contains(i)) {
+        heading_matches[i] = HeadingMatch{ true, trim_horizontal(p_text) };
+      }
       if (!use_manual && heading_matches[i].is_heading) {
         any_auto_heading = true;
       }
@@ -590,19 +609,28 @@ namespace draftscope::core {
           continue;
         }
 
+        if (is_scene_break_tokens(doc.tokens, tok_start, tok_end)) {
+          doc.paragraphs[p].is_scene_break = true;
+          doc.paragraphs[p].sentence_end = doc.paragraphs[p].sentence_start;
+          continue;
+        }
+
         uint32_t para_words = 0;
         uint32_t sent_tok_start = tok_start;
         uint32_t i = tok_start;
 
         const auto emit_sentence = [&](uint32_t s_start, uint32_t s_end) {
           if (s_start >= s_end) return;
-          const uint32_t s_id = static_cast<uint32_t>(doc.sentences.size());
           uint32_t s_words = 0;
           for (uint32_t k = s_start; k < s_end; ++k) {
-            doc.tokens[k].sentence_idx = s_id;
             if (doc.tokens[k].kind == TokenKind::Word) {
               ++s_words;
             }
+          }
+          if (s_words == 0) return;
+          const uint32_t s_id = static_cast<uint32_t>(doc.sentences.size());
+          for (uint32_t k = s_start; k < s_end; ++k) {
+            doc.tokens[k].sentence_idx = s_id;
           }
           Sentence sent;
           sent.id = s_id;

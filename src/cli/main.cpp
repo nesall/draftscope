@@ -32,18 +32,24 @@ int main(int argc, char *argv[]) {
   std::string output_path;
   bool pretty = false;
   bool no_phrases = false;
+  bool no_dialogue = false;
+  bool single_quotes = false;
+  bool no_readability = false;
   bool include_tokens = false;
   uint32_t window_words = 50;
   uint32_t min_word_len = 4;
   std::vector<std::string> excluded_words;
 
   auto *analyze_cmd = app.add_subcommand("analyze", "Analyze a manuscript file (or '-' for stdin)");
-  analyze_cmd->add_option("input", input_path, "Input .txt or .md file path, or '-' for stdin")->required();
+  analyze_cmd->add_option("input", input_path, "Input .txt, .md, or .docx file path, or '-' for stdin")->required();
   analyze_cmd->add_option("-o,--output", output_path, "Write JSON report to output file instead of stdout");
   analyze_cmd->add_flag("--pretty", pretty, "Pretty-print JSON with 2-space indentation");
   analyze_cmd->add_option("--window", window_words, "Close-proximity word echo window (words)")->default_val(50);
   analyze_cmd->add_option("--min-word-len", min_word_len, "Minimum word length for word echo detection")->default_val(4);
   analyze_cmd->add_flag("--no-phrases", no_phrases, "Disable phrase echo detection");
+  analyze_cmd->add_flag("--no-dialogue", no_dialogue, "Disable dialogue analysis");
+  analyze_cmd->add_flag("--single-quotes", single_quotes, "Use single quotes for dialogue detection (UK convention)");
+  analyze_cmd->add_flag("--no-readability", no_readability, "Disable readability metrics");
   analyze_cmd->add_option("--exclude", excluded_words, "Exclude word from repetition detection (repeatable)");
   analyze_cmd->add_flag("--include-tokens", include_tokens, "Include token array in JSON output");
 
@@ -57,6 +63,11 @@ int main(int argc, char *argv[]) {
       cfg.repetition.min_word_length = min_word_len;
       cfg.repetition.detect_phrases = !no_phrases;
       cfg.repetition.excluded_words = excluded_words;
+      cfg.dialogue.enabled = !no_dialogue;
+      cfg.dialogue.quote_style = single_quotes
+        ? draftscope::QuoteStyle::Single
+        : draftscope::QuoteStyle::Double;
+      cfg.readability.enabled = !no_readability;
 
       draftscope::Engine engine;
       draftscope::AnalysisReport report;

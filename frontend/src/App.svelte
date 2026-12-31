@@ -26,7 +26,8 @@
   let dialogOpen = $state(false);
   let errorMsg: string | null = $state(null);
 
-  let activeTab: 'stats' | 'repetition' = $state('repetition');
+  let activeTab: 'stats' | 'repetition' | 'dialogue' = $state('repetition');
+  let showDialogue = $state(false);
   let selectedFindingId: string | null = $state(null);
   let scrollToChapterId: number | null = $state(null);
 
@@ -123,7 +124,12 @@
 
   async function handleSelectFinding(findingId: string) {
     selectedFindingId = findingId;
-    activeTab = 'repetition';
+    const found = report?.findings.find((f) => f.id === findingId);
+    if (found?.analyzer === 'dialogue') {
+      activeTab = 'dialogue';
+    } else {
+      activeTab = 'repetition';
+    }
   }
 
   async function handleExcludeWord(word: string) {
@@ -176,7 +182,7 @@
           disabled={dialogOpen || !nativeAvailable}
           class="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
           title={nativeAvailable
-            ? 'Open a .txt or .md manuscript file'
+            ? 'Open a .txt, .md, or .docx manuscript file'
             : 'Native file dialog requires the DraftScope desktop app'}
           onclick={handleOpenFile}
         >
@@ -309,10 +315,13 @@
         <PassageViewer
           document={report.document}
           findings={report.findings}
+          dialogueSpans={report.dialogue.spans}
+          {showDialogue}
           {selectedFindingId}
           {selectedClusterId}
           {scrollToChapterId}
           onSelectFinding={handleSelectFinding}
+          onToggleDialogue={() => (showDialogue = !showDialogue)}
           onScrollHandled={() => (scrollToChapterId = null)}
         />
         <InspectorPanel
@@ -336,9 +345,10 @@
           </h2>
           <p class="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
             Local, offline, deterministic prose analytics. Open a
-            <code class="font-mono">.txt</code> or
-            <code class="font-mono">.md</code> file, paste a passage, or load the
-            built-in sample to inspect statistics and close-proximity repetition echoes.
+            <code class="font-mono">.txt</code>,
+            <code class="font-mono">.md</code>, or
+            <code class="font-mono">.docx</code> file, paste a passage, or load the
+            built-in sample to inspect statistics, repetition echoes, dialogue, and readability.
           </p>
           <div class="mt-5 flex flex-wrap justify-center gap-2.5">
             <button

@@ -1,4 +1,139 @@
 {
+  "dialogue": {
+    "attribution_verbs": [
+      {
+        "count": 1,
+        "per_1000_dialogue_words": 76.9231,
+        "verb": "said"
+      },
+      {
+        "count": 1,
+        "per_1000_dialogue_words": 76.9231,
+        "verb": "whispered"
+      }
+    ],
+    "dialogue_adverb_count": 0,
+    "dialogue_span_count": 4,
+    "dialogue_word_count": 13,
+    "dialogue_word_percent": 7.8313,
+    "narrative_word_count": 153,
+    "rolling_windows": [
+      {
+        "chapter_idx": 0,
+        "dialogue_percent": 7.8313,
+        "dialogue_word_count": 13,
+        "end_word_idx": 166,
+        "span": {
+          "byte_end": 1091,
+          "byte_start": 39,
+          "char_end": 1065,
+          "char_start": 37,
+          "utf16_end": 1065,
+          "utf16_start": 37
+        },
+        "start_word_idx": 0,
+        "total_word_count": 166,
+        "window_index": 0
+      }
+    ],
+    "spans": [
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": null,
+        "attribution_verb": null,
+        "chapter_idx": 0,
+        "id": "dlg-s-0001",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 2,
+        "span": {
+          "byte_end": 273,
+          "byte_start": 253,
+          "char_end": 265,
+          "char_start": 251,
+          "utf16_end": 265,
+          "utf16_start": 251
+        },
+        "uncertain": false,
+        "word_count": 2
+      },
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": {
+          "byte_end": 468,
+          "byte_start": 464,
+          "char_end": 454,
+          "char_start": 450,
+          "utf16_end": 454,
+          "utf16_start": 450
+        },
+        "attribution_verb": "said",
+        "chapter_idx": 0,
+        "id": "dlg-s-0002",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 3,
+        "span": {
+          "byte_end": 459,
+          "byte_start": 431,
+          "char_end": 445,
+          "char_start": 421,
+          "utf16_end": 445,
+          "utf16_start": 421
+        },
+        "uncertain": false,
+        "word_count": 4
+      },
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": null,
+        "attribution_verb": null,
+        "chapter_idx": 0,
+        "id": "dlg-s-0003",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 3,
+        "span": {
+          "byte_end": 597,
+          "byte_start": 560,
+          "char_end": 579,
+          "char_start": 546,
+          "utf16_end": 579,
+          "utf16_start": 546
+        },
+        "uncertain": false,
+        "word_count": 6
+      },
+      {
+        "adverb": null,
+        "adverb_span": null,
+        "attribution_span": {
+          "byte_end": 623,
+          "byte_start": 614,
+          "char_end": 601,
+          "char_start": 592,
+          "utf16_end": 601,
+          "utf16_start": 592
+        },
+        "attribution_verb": "whispered",
+        "chapter_idx": 0,
+        "id": "dlg-s-0004",
+        "multi_paragraph_continuation": false,
+        "paragraph_idx": 4,
+        "span": {
+          "byte_end": 610,
+          "byte_start": 599,
+          "char_end": 588,
+          "char_start": 581,
+          "utf16_end": 588,
+          "utf16_start": 581
+        },
+        "uncertain": false,
+        "word_count": 1
+      }
+    ],
+    "uncertain_span_count": 0
+  },
   "document": {
     "chapters": [
       {
@@ -43,6 +178,7 @@
         "chapter_idx": 0,
         "id": 0,
         "is_heading": true,
+        "is_scene_break": false,
         "sentence_end": 0,
         "sentence_start": 0,
         "span": {
@@ -59,6 +195,7 @@
         "chapter_idx": 0,
         "id": 1,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 2,
         "sentence_start": 0,
         "span": {
@@ -75,6 +212,7 @@
         "chapter_idx": 0,
         "id": 2,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 4,
         "sentence_start": 2,
         "span": {
@@ -91,6 +229,7 @@
         "chapter_idx": 0,
         "id": 3,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 7,
         "sentence_start": 4,
         "span": {
@@ -107,6 +246,7 @@
         "chapter_idx": 0,
         "id": 4,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 10,
         "sentence_start": 7,
         "span": {
@@ -123,6 +263,7 @@
         "chapter_idx": 1,
         "id": 5,
         "is_heading": true,
+        "is_scene_break": false,
         "sentence_end": 10,
         "sentence_start": 10,
         "span": {
@@ -139,6 +280,7 @@
         "chapter_idx": 1,
         "id": 6,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 12,
         "sentence_start": 10,
         "span": {
@@ -155,6 +297,7 @@
         "chapter_idx": 1,
         "id": 7,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 14,
         "sentence_start": 12,
         "span": {
@@ -1289,10 +1432,20 @@
   ],
   "meta": {
     "config": {
+      "dialogue": {
+        "detect_attribution_adverbs": true,
+        "enabled": true,
+        "quote_style": "double",
+        "rolling_step_words": 100,
+        "rolling_window_words": 250
+      },
       "filter_stop_words_in_top_words": true,
       "include_tokens": false,
       "manual_chapter_paragraph_indices": [],
       "paragraph_mode": "auto",
+      "readability": {
+        "enabled": true
+      },
       "repetition": {
         "detect_phrases": true,
         "enabled": true,
@@ -1308,8 +1461,8 @@
     },
     "engine_version": "0.1.0",
     "lexicon_version": "none",
-    "rules_hash": "8c08bfe4ebec36b2c47e0cb6e26a371d5149595add77cefbb552160d88abceaf",
-    "schema_version": "1.0.0"
+    "rules_hash": "10e6176d5f23b76eac080f898a0e637dde2e901ea94b8b9dcc65b9ba1bc01d81",
+    "schema_version": "1.1.0"
   },
   "repetition_clusters": [
     {
@@ -1481,13 +1634,17 @@
       "term": "narrow circle"
     }
   ],
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "stats": {
     "chapters": [
       {
         "chapter_id": 0,
+        "dialogue_word_count": 13,
+        "dialogue_word_percent": 11.8182,
         "finding_count": 17,
         "findings_per_1000_words": 154.5455,
+        "flesch_kincaid_grade": 4.6836,
+        "flesch_reading_ease": 81.0755,
         "mean_sentence_length": 11.0,
         "median_sentence_length": 9.0,
         "paragraph_count": 4,
@@ -1497,8 +1654,12 @@
       },
       {
         "chapter_id": 1,
+        "dialogue_word_count": 0,
+        "dialogue_word_percent": 0.0,
         "finding_count": 11,
         "findings_per_1000_words": 196.4286,
+        "flesch_kincaid_grade": 7.57,
+        "flesch_reading_ease": 65.725,
         "mean_sentence_length": 14.0,
         "median_sentence_length": 12.5,
         "paragraph_count": 2,
@@ -1543,6 +1704,49 @@
       },
       "unique_word_count": 113,
       "word_count": 166
+    },
+    "readability": {
+      "chapters": [
+        {
+          "chapter_id": 0,
+          "metrics": {
+            "avg_sentence_length": 11.0,
+            "avg_syllables_per_word": 1.3545,
+            "flesch_kincaid_grade": 4.6836,
+            "flesch_reading_ease": 81.0755,
+            "sentence_count": 10,
+            "syllable_count": 149,
+            "valid": true,
+            "word_count": 110
+          },
+          "title": "Chapter 1 — The Lantern on the Pier"
+        },
+        {
+          "chapter_id": 1,
+          "metrics": {
+            "avg_sentence_length": 14.0,
+            "avg_syllables_per_word": 1.5,
+            "flesch_kincaid_grade": 7.57,
+            "flesch_reading_ease": 65.725,
+            "sentence_count": 4,
+            "syllable_count": 84,
+            "valid": true,
+            "word_count": 56
+          },
+          "title": "Chapter 2 — Salt and Paper"
+        }
+      ],
+      "disclaimer": "Readability scores are proxies for surface textual complexity (sentence length and syllable density), not measures of literary quality.",
+      "global": {
+        "avg_sentence_length": 11.8571,
+        "avg_syllables_per_word": 1.4036,
+        "flesch_kincaid_grade": 5.5969,
+        "flesch_reading_ease": 76.0542,
+        "sentence_count": 14,
+        "syllable_count": 233,
+        "valid": true,
+        "word_count": 166
+      }
     },
     "top_words": [
       {

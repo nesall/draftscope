@@ -32,6 +32,19 @@ namespace draftscope {
       return ParagraphMode::Auto;
     }
 
+    const char *quote_style_to_string(QuoteStyle qs) {
+      switch (qs) {
+      case QuoteStyle::Double: return "double";
+      case QuoteStyle::Single: return "single";
+      }
+      return "double";
+    }
+
+    QuoteStyle quote_style_from_string(std::string_view s) {
+      if (s == "single") return QuoteStyle::Single;
+      return QuoteStyle::Double;
+    }
+
     const char *token_kind_to_string(TokenKind kind) {
       switch (kind) {
       case TokenKind::Word: return "word";
@@ -81,6 +94,31 @@ namespace draftscope {
             { "excluded_words", sorted_excluded },
           }
         },
+        { "dialogue",{
+            { "enabled", cfg.dialogue.enabled },
+            { "quote_style", quote_style_to_string(cfg.dialogue.quote_style) },
+            { "rolling_window_words", cfg.dialogue.rolling_window_words },
+            { "rolling_step_words", cfg.dialogue.rolling_step_words },
+            { "detect_attribution_adverbs", cfg.dialogue.detect_attribution_adverbs },
+          }
+        },
+        { "readability",{
+            { "enabled", cfg.readability.enabled },
+          }
+        },
+      };
+    }
+
+    json readability_metrics_to_json(const ReadabilityMetrics &m) {
+      return {
+        { "valid", m.valid },
+        { "word_count", m.word_count },
+        { "sentence_count", m.sentence_count },
+        { "syllable_count", m.syllable_count },
+        { "avg_sentence_length", core::round_dp(m.avg_sentence_length) },
+        { "avg_syllables_per_word", core::round_dp(m.avg_syllables_per_word) },
+        { "flesch_reading_ease", core::round_dp(m.flesch_reading_ease) },
+        { "flesch_kincaid_grade", core::round_dp(m.flesch_kincaid_grade) },
       };
     }
 
@@ -104,14 +142,19 @@ namespace draftscope {
     std::string compute_rules_hash(const AnalysisConfig &config) {
       json hash_input = {
         { "schema_version", kSchemaVersion },
+        { "structure_version", "structure-v2" },
         { "stopwords_version", core::stopwords_version() },
         { "repetition_analyzer_version", "repetition-v2" },
+        { "dialogue_analyzer_version", "dialogue-v1" },
+        { "readability_version", "readability-v1" },
+        { "syllables_version", "syllables-en-v1" },
         { "config", config_to_json(config) },
       };
       return core::sha256_hex(hash_input.dump());
     }
 
-    AnalysisReport run_pipeline(Document doc, const AnalysisConfig &config) {
+    AnalysisReport run_pipeline(core::IngestedDocument ingested, const AnalysisConfig &config) {
+      Document &doc = ingested.doc;
       AnalysisReport report;
       report.meta.engine_version = DRAFTSCOPE_VERSION;
       report.meta.schema_version = kSchemaVersion;
@@ -119,20 +162,42 @@ namespace draftscope {
       report.meta.lexicon_version = "none";
       report.meta.config = config;
 
-      const core::OffsetIndex offsets = core::build_structure(doc, config);
+      const core::OffsetIndex offsets = core::build_structure(doc, config, ingested.heading_paragraph_hints);
       core::compute_stats(doc, offsets, config, report.global_stats, report.chapter_stats, report.top_words);
       core::analyze_repetition(doc, offsets, config, report.findings, report.repetition_clusters);
 
-      // Populate per-chapter finding counts and normalized rates.
+      std::vector<core::DialogueChapterStats> chapter_dialogue;
+      core::analyze_dialogue(doc, offsets, config, report.dialogue, chapter_dialogue, report.findings);
+      core::analyze_readability(doc, config, report.readability);
+
+      // Keep merged findings deterministically ordered across analyzers.
+      std::sort(report.findings.begin(), report.findings.end(), [](const Finding &a, const Finding &b) {
+        if (a.span.byte_start != b.span.byte_start) return a.span.byte_start < b.span.byte_start;
+        if (a.span.byte_end != b.span.byte_end) return a.span.byte_end < b.span.byte_end;
+        if (a.analyzer != b.analyzer) return a.analyzer < b.analyzer;
+        if (a.kind != b.kind) return a.kind < b.kind;
+        return a.id < b.id;
+        });
+
+      // Populate per-chapter finding counts, dialogue stats, and readability scores.
       for (const Finding &f : report.findings) {
         if (f.chapter_idx < report.chapter_stats.size()) {
           ++report.chapter_stats[f.chapter_idx].finding_count;
         }
       }
-      for (ChapterStats &cs : report.chapter_stats) {
+      for (size_t c = 0; c < report.chapter_stats.size(); ++c) {
+        ChapterStats &cs = report.chapter_stats[c];
         if (cs.word_count > 0) {
           cs.findings_per_1000_words = core::round_dp(
             static_cast<double>(cs.finding_count) * 1000.0 / static_cast<double>(cs.word_count));
+        }
+        if (c < chapter_dialogue.size()) {
+          cs.dialogue_word_count = chapter_dialogue[c].dialogue_word_count;
+          cs.dialogue_word_percent = chapter_dialogue[c].dialogue_word_percent;
+        }
+        if (c < report.readability.chapters.size() && report.readability.chapters[c].metrics.valid) {
+          cs.flesch_reading_ease = report.readability.chapters[c].metrics.flesch_reading_ease;
+          cs.flesch_kincaid_grade = report.readability.chapters[c].metrics.flesch_kincaid_grade;
         }
       }
 
@@ -172,6 +237,10 @@ namespace draftscope {
     return out;
   }
 
+  uint32_t Engine::count_syllables(std::string_view word) {
+    return core::count_syllables_word(word);
+  }
+
   nlohmann::json Engine::to_json(const AnalysisReport &report) {
     json warnings_json = json::array();
     for (const auto &w : report.document.warnings) {
@@ -208,6 +277,7 @@ namespace draftscope {
         { "sentence_end", p.sentence_end },
         { "word_count", p.word_count },
         { "is_heading", p.is_heading },
+        { "is_scene_break", p.is_scene_break },
         });
     }
 
@@ -263,6 +333,10 @@ namespace draftscope {
         { "median_sentence_length", core::round_dp(cs.median_sentence_length) },
         { "finding_count", cs.finding_count },
         { "findings_per_1000_words", core::round_dp(cs.findings_per_1000_words) },
+        { "dialogue_word_count", cs.dialogue_word_count },
+        { "dialogue_word_percent", core::round_dp(cs.dialogue_word_percent) },
+        { "flesch_reading_ease", core::round_dp(cs.flesch_reading_ease) },
+        { "flesch_kincaid_grade", core::round_dp(cs.flesch_kincaid_grade) },
         });
     }
 
@@ -307,6 +381,55 @@ namespace draftscope {
         });
     }
 
+    json dlg_spans_json = json::array();
+    for (const auto &ds : report.dialogue.spans) {
+      dlg_spans_json.push_back({
+        { "id", ds.id },
+        { "chapter_idx", ds.chapter_idx },
+        { "paragraph_idx", ds.paragraph_idx },
+        { "span", span_to_json(ds.span) },
+        { "word_count", ds.word_count },
+        { "multi_paragraph_continuation", ds.multi_paragraph_continuation },
+        { "uncertain", ds.uncertain },
+        { "attribution_verb", ds.attribution_verb.empty() ? json(nullptr) : json(ds.attribution_verb) },
+        { "attribution_span", ds.attribution_span ? span_to_json(*ds.attribution_span) : json(nullptr) },
+        { "adverb", ds.adverb.empty() ? json(nullptr) : json(ds.adverb) },
+        { "adverb_span", ds.adverb_span ? span_to_json(*ds.adverb_span) : json(nullptr) },
+        });
+    }
+
+    json dlg_verbs_json = json::array();
+    for (const auto &vc : report.dialogue.attribution_verbs) {
+      dlg_verbs_json.push_back({
+        { "verb", vc.verb },
+        { "count", vc.count },
+        { "per_1000_dialogue_words", core::round_dp(vc.per_1000_dialogue_words) },
+        });
+    }
+
+    json dlg_windows_json = json::array();
+    for (const auto &dw : report.dialogue.rolling_windows) {
+      dlg_windows_json.push_back({
+        { "window_index", dw.window_index },
+        { "start_word_idx", dw.start_word_idx },
+        { "end_word_idx", dw.end_word_idx },
+        { "chapter_idx", dw.chapter_idx },
+        { "span", span_to_json(dw.span) },
+        { "dialogue_word_count", dw.dialogue_word_count },
+        { "total_word_count", dw.total_word_count },
+        { "dialogue_percent", core::round_dp(dw.dialogue_percent) },
+        });
+    }
+
+    json readability_chapters_json = json::array();
+    for (const auto &cr : report.readability.chapters) {
+      readability_chapters_json.push_back({
+        { "chapter_id", cr.chapter_id },
+        { "title", cr.title },
+        { "metrics", readability_metrics_to_json(cr.metrics) },
+        });
+    }
+
     const auto &gs = report.global_stats;
     return {
       { "schema_version", report.meta.schema_version },
@@ -334,6 +457,24 @@ namespace draftscope {
           },
           { "chapters", std::move(chapter_stats_json) },
           { "top_words", std::move(top_words_json) },
+          { "readability",{
+              { "global", readability_metrics_to_json(report.readability.global) },
+              { "chapters", std::move(readability_chapters_json) },
+              { "disclaimer", report.readability.disclaimer },
+            }
+          },
+        }
+      },
+      { "dialogue",{
+          { "dialogue_span_count", report.dialogue.dialogue_span_count },
+          { "uncertain_span_count", report.dialogue.uncertain_span_count },
+          { "dialogue_word_count", report.dialogue.dialogue_word_count },
+          { "narrative_word_count", report.dialogue.narrative_word_count },
+          { "dialogue_word_percent", core::round_dp(report.dialogue.dialogue_word_percent) },
+          { "dialogue_adverb_count", report.dialogue.dialogue_adverb_count },
+          { "attribution_verbs", std::move(dlg_verbs_json) },
+          { "rolling_windows", std::move(dlg_windows_json) },
+          { "spans", std::move(dlg_spans_json) },
         }
       },
       { "findings", std::move(findings_json) },
@@ -396,6 +537,30 @@ namespace draftscope {
             cfg.repetition.excluded_words.push_back(item.get<std::string>());
           }
         }
+      }
+    }
+    if (j.contains("dialogue") && j["dialogue"].is_object()) {
+      const auto &d = j["dialogue"];
+      if (d.contains("enabled") && d["enabled"].is_boolean()) {
+        cfg.dialogue.enabled = d["enabled"].get<bool>();
+      }
+      if (d.contains("quote_style") && d["quote_style"].is_string()) {
+        cfg.dialogue.quote_style = quote_style_from_string(d["quote_style"].get<std::string>());
+      }
+      if (d.contains("rolling_window_words") && d["rolling_window_words"].is_number_unsigned()) {
+        cfg.dialogue.rolling_window_words = d["rolling_window_words"].get<uint32_t>();
+      }
+      if (d.contains("rolling_step_words") && d["rolling_step_words"].is_number_unsigned()) {
+        cfg.dialogue.rolling_step_words = d["rolling_step_words"].get<uint32_t>();
+      }
+      if (d.contains("detect_attribution_adverbs") && d["detect_attribution_adverbs"].is_boolean()) {
+        cfg.dialogue.detect_attribution_adverbs = d["detect_attribution_adverbs"].get<bool>();
+      }
+    }
+    if (j.contains("readability") && j["readability"].is_object()) {
+      const auto &rd = j["readability"];
+      if (rd.contains("enabled") && rd["enabled"].is_boolean()) {
+        cfg.readability.enabled = rd["enabled"].get<bool>();
       }
     }
     return cfg;

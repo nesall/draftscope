@@ -1,4 +1,33 @@
 {
+  "dialogue": {
+    "attribution_verbs": [],
+    "dialogue_adverb_count": 0,
+    "dialogue_span_count": 0,
+    "dialogue_word_count": 0,
+    "dialogue_word_percent": 0.0,
+    "narrative_word_count": 70,
+    "rolling_windows": [
+      {
+        "chapter_idx": 0,
+        "dialogue_percent": 0.0,
+        "dialogue_word_count": 0,
+        "end_word_idx": 70,
+        "span": {
+          "byte_end": 462,
+          "byte_start": 34,
+          "char_end": 458,
+          "char_start": 34,
+          "utf16_end": 458,
+          "utf16_start": 34
+        },
+        "start_word_idx": 0,
+        "total_word_count": 70,
+        "window_index": 0
+      }
+    ],
+    "spans": [],
+    "uncertain_span_count": 0
+  },
   "document": {
     "chapters": [
       {
@@ -43,6 +72,7 @@
         "chapter_idx": 0,
         "id": 0,
         "is_heading": true,
+        "is_scene_break": false,
         "sentence_end": 0,
         "sentence_start": 0,
         "span": {
@@ -59,6 +89,7 @@
         "chapter_idx": 0,
         "id": 1,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 2,
         "sentence_start": 0,
         "span": {
@@ -75,6 +106,7 @@
         "chapter_idx": 0,
         "id": 2,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 4,
         "sentence_start": 2,
         "span": {
@@ -91,6 +123,7 @@
         "chapter_idx": 1,
         "id": 3,
         "is_heading": true,
+        "is_scene_break": false,
         "sentence_end": 4,
         "sentence_start": 4,
         "span": {
@@ -107,6 +140,7 @@
         "chapter_idx": 1,
         "id": 4,
         "is_heading": false,
+        "is_scene_break": false,
         "sentence_end": 6,
         "sentence_start": 4,
         "span": {
@@ -545,10 +579,20 @@
   ],
   "meta": {
     "config": {
+      "dialogue": {
+        "detect_attribution_adverbs": true,
+        "enabled": true,
+        "quote_style": "double",
+        "rolling_step_words": 100,
+        "rolling_window_words": 250
+      },
       "filter_stop_words_in_top_words": true,
       "include_tokens": false,
       "manual_chapter_paragraph_indices": [],
       "paragraph_mode": "auto",
+      "readability": {
+        "enabled": true
+      },
       "repetition": {
         "detect_phrases": true,
         "enabled": true,
@@ -564,8 +608,8 @@
     },
     "engine_version": "0.1.0",
     "lexicon_version": "none",
-    "rules_hash": "8c08bfe4ebec36b2c47e0cb6e26a371d5149595add77cefbb552160d88abceaf",
-    "schema_version": "1.0.0"
+    "rules_hash": "10e6176d5f23b76eac080f898a0e637dde2e901ea94b8b9dcc65b9ba1bc01d81",
+    "schema_version": "1.1.0"
   },
   "repetition_clusters": [
     {
@@ -629,13 +673,17 @@
       "term": "the rusty chain"
     }
   ],
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "stats": {
     "chapters": [
       {
         "chapter_id": 0,
+        "dialogue_word_count": 0,
+        "dialogue_word_percent": 0.0,
         "finding_count": 5,
         "findings_per_1000_words": 111.1111,
+        "flesch_kincaid_grade": 5.5797,
+        "flesch_reading_ease": 75.0963,
         "mean_sentence_length": 11.25,
         "median_sentence_length": 13.0,
         "paragraph_count": 2,
@@ -645,8 +693,12 @@
       },
       {
         "chapter_id": 1,
+        "dialogue_word_count": 0,
+        "dialogue_word_percent": 0.0,
         "finding_count": 5,
         "findings_per_1000_words": 200.0,
+        "flesch_kincaid_grade": 4.861,
+        "flesch_reading_ease": 82.4755,
         "mean_sentence_length": 12.5,
         "median_sentence_length": 12.5,
         "paragraph_count": 1,
@@ -691,6 +743,49 @@
       },
       "unique_word_count": 48,
       "word_count": 70
+    },
+    "readability": {
+      "chapters": [
+        {
+          "chapter_id": 0,
+          "metrics": {
+            "avg_sentence_length": 11.25,
+            "avg_syllables_per_word": 1.4222,
+            "flesch_kincaid_grade": 5.5797,
+            "flesch_reading_ease": 75.0963,
+            "sentence_count": 4,
+            "syllable_count": 64,
+            "valid": true,
+            "word_count": 45
+          },
+          "title": "Chapter One: Fog Over the Moor"
+        },
+        {
+          "chapter_id": 1,
+          "metrics": {
+            "avg_sentence_length": 12.5,
+            "avg_syllables_per_word": 1.32,
+            "flesch_kincaid_grade": 4.861,
+            "flesch_reading_ease": 82.4755,
+            "sentence_count": 2,
+            "syllable_count": 33,
+            "valid": true,
+            "word_count": 25
+          },
+          "title": "Part II: The Gatehouse"
+        }
+      ],
+      "disclaimer": "Readability scores are proxies for surface textual complexity (sentence length and syllable density), not measures of literary quality.",
+      "global": {
+        "avg_sentence_length": 11.6667,
+        "avg_syllables_per_word": 1.3857,
+        "flesch_kincaid_grade": 5.3114,
+        "flesch_reading_ease": 77.7619,
+        "sentence_count": 6,
+        "syllable_count": 97,
+        "valid": true,
+        "word_count": 70
+      }
     },
     "top_words": [
       {
