@@ -1,6 +1,6 @@
-# Manuscript Analytics *(Working Title)*
+# DraftScope *(Working Title)*
 
-> **Status:** Early Design / Specification Draft (requirements not yet locked)
+> **Status:** Milestone 1 Complete — End-to-end vertical slice working (TXT/MD ingestion, core stats, close-proximity word & phrase repetition, headless CLI, Svelte 5 desktop inspector, and golden-output CTest suite). Milestones 2 & 3 upcoming.
 
 A locally deployed, privacy-preserving manuscript analytics application for fiction writers. It measures objective properties of prose, surfaces reproducible linguistic patterns, and lets writers inspect every finding in its original context—without cloud services, accounts, or LLM-based counting.
 
@@ -41,15 +41,66 @@ The project is split into a **headless C++ core engine** and thin presentation l
 
 ```text
 .
+├── AGENTS.md             # Engineering invariants & contributor/agent guide
 ├── CMakeLists.txt
-├── assets/               # Compiled SQLite lexicon DB + perceptron weights
-├── frontend/             # Svelte app (built into frontend/dist)
-├── include/3rdparty/     # 3rd party headers
+├── assets/               # Planned (M3): compiled SQLite lexicon DB + perceptron weights
+├── frontend/             # Svelte 5 + Vite + Tailwind v4 app (built into frontend/dist/index.html)
+├── include/
+│   ├── 3rdparty/         # Vendored single-file / header-only deps (CLI11, fmt, json, utf8, PFD, etc.)
+│   └── core/             # Public C++20 data model & Engine API
 ├── src/
-│   ├── core/             # Ingestion, tokenizer, perceptron, stats, JSON export
-│   ├── cli/              # Headless CLI entry point
-│   └── app/              # webview::webview bridge + embedded/loaded UI
-└── tests/                # Deterministic regression & golden-output tests
+│   ├── core/             # Ingestion, structure, tokenizer, stats, analyzers, JSON export
+│   ├── cli/              # Headless CLI entry point (draftscope_cli)
+│   └── app/              # webview::webview bridge, PFD file dialog wrapper, UI host (draftscope_app)
+└── tests/
+    ├── unit_tests.cpp    # Deterministic core unit tests
+    ├── golden_test.cpp   # Byte-identical CLI golden-output regression test
+    ├── fixtures/         # Fixed sample manuscripts
+    └── golden/           # Committed .golden.json snapshots
+```
+
+### Building, Running & Testing
+
+**1. Frontend (check & single-file bundle)**
+
+```powershell
+cd frontend
+npm install
+npm run check
+npm run build
+```
+
+This produces `frontend/dist/index.html`, which CMake copies to `ui/index.html` alongside `draftscope_app`.
+
+**2. C++ Core, CLI, Desktop App & Tests**
+
+```powershell
+cmake -B build
+cmake --build build --config Debug
+```
+
+**3. Automated Tests**
+
+```powershell
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+Runs `draftscope_unit_tests` and `draftscope_golden_tests` (asserting byte-identical JSON output across all fixtures plus CRLF-vs-LF invariance).
+
+**4. Running**
+
+```powershell
+# Headless CLI
+.\build\Debug\draftscope_cli.exe version
+.\build\Debug\draftscope_cli.exe analyze tests\fixtures\01_plain_prose.txt --pretty
+
+# Desktop app (bundled single-file UI)
+.\build\Debug\draftscope_app.exe
+
+# Desktop app (dev mode with Vite HMR)
+# In terminal 1: cd frontend; npm run dev
+# In terminal 2:
+.\build\Debug\draftscope_app.exe --dev
 ```
 
 ---

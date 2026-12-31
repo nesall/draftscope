@@ -1,0 +1,883 @@
+{
+  "document": {
+    "chapters": [
+      {
+        "auto_detected": true,
+        "id": 0,
+        "paragraph_end": 3,
+        "paragraph_start": 0,
+        "sentence_end": 4,
+        "sentence_start": 0,
+        "span": {
+          "byte_end": 299,
+          "byte_start": 0,
+          "char_end": 295,
+          "char_start": 0,
+          "utf16_end": 295,
+          "utf16_start": 0
+        },
+        "title": "Chapter One: Fog Over the Moor",
+        "word_count": 45
+      },
+      {
+        "auto_detected": true,
+        "id": 1,
+        "paragraph_end": 5,
+        "paragraph_start": 3,
+        "sentence_end": 6,
+        "sentence_start": 4,
+        "span": {
+          "byte_end": 463,
+          "byte_start": 301,
+          "char_end": 459,
+          "char_start": 297,
+          "utf16_end": 459,
+          "utf16_start": 297
+        },
+        "title": "Part II: The Gatehouse",
+        "word_count": 25
+      }
+    ],
+    "paragraphs": [
+      {
+        "chapter_idx": 0,
+        "id": 0,
+        "is_heading": true,
+        "sentence_end": 0,
+        "sentence_start": 0,
+        "span": {
+          "byte_end": 32,
+          "byte_start": 0,
+          "char_end": 32,
+          "char_start": 0,
+          "utf16_end": 32,
+          "utf16_start": 0
+        },
+        "word_count": 0
+      },
+      {
+        "chapter_idx": 0,
+        "id": 1,
+        "is_heading": false,
+        "sentence_end": 2,
+        "sentence_start": 0,
+        "span": {
+          "byte_end": 183,
+          "byte_start": 34,
+          "char_end": 183,
+          "char_start": 34,
+          "utf16_end": 183,
+          "utf16_start": 34
+        },
+        "word_count": 28
+      },
+      {
+        "chapter_idx": 0,
+        "id": 2,
+        "is_heading": false,
+        "sentence_end": 4,
+        "sentence_start": 2,
+        "span": {
+          "byte_end": 299,
+          "byte_start": 185,
+          "char_end": 295,
+          "char_start": 185,
+          "utf16_end": 295,
+          "utf16_start": 185
+        },
+        "word_count": 17
+      },
+      {
+        "chapter_idx": 1,
+        "id": 3,
+        "is_heading": true,
+        "sentence_end": 4,
+        "sentence_start": 4,
+        "span": {
+          "byte_end": 326,
+          "byte_start": 301,
+          "char_end": 322,
+          "char_start": 297,
+          "utf16_end": 322,
+          "utf16_start": 297
+        },
+        "word_count": 0
+      },
+      {
+        "chapter_idx": 1,
+        "id": 4,
+        "is_heading": false,
+        "sentence_end": 6,
+        "sentence_start": 4,
+        "span": {
+          "byte_end": 463,
+          "byte_start": 328,
+          "char_end": 459,
+          "char_start": 324,
+          "utf16_end": 459,
+          "utf16_start": 324
+        },
+        "word_count": 25
+      }
+    ],
+    "sentences": [
+      {
+        "chapter_idx": 0,
+        "id": 0,
+        "paragraph_idx": 1,
+        "span": {
+          "byte_end": 113,
+          "byte_start": 34,
+          "char_end": 113,
+          "char_start": 34,
+          "utf16_end": 113,
+          "utf16_start": 34
+        },
+        "token_end": 23,
+        "token_start": 8,
+        "word_count": 14
+      },
+      {
+        "chapter_idx": 0,
+        "id": 1,
+        "paragraph_idx": 1,
+        "span": {
+          "byte_end": 183,
+          "byte_start": 114,
+          "char_end": 183,
+          "char_start": 114,
+          "utf16_end": 183,
+          "utf16_start": 114
+        },
+        "token_end": 39,
+        "token_start": 23,
+        "word_count": 14
+      },
+      {
+        "chapter_idx": 0,
+        "id": 2,
+        "paragraph_idx": 2,
+        "span": {
+          "byte_end": 270,
+          "byte_start": 185,
+          "char_end": 266,
+          "char_start": 185,
+          "utf16_end": 266,
+          "utf16_start": 185
+        },
+        "token_end": 56,
+        "token_start": 39,
+        "word_count": 12
+      },
+      {
+        "chapter_idx": 0,
+        "id": 3,
+        "paragraph_idx": 2,
+        "span": {
+          "byte_end": 299,
+          "byte_start": 271,
+          "char_end": 295,
+          "char_start": 267,
+          "utf16_end": 295,
+          "utf16_start": 267
+        },
+        "token_end": 62,
+        "token_start": 56,
+        "word_count": 5
+      },
+      {
+        "chapter_idx": 1,
+        "id": 4,
+        "paragraph_idx": 4,
+        "span": {
+          "byte_end": 382,
+          "byte_start": 328,
+          "char_end": 378,
+          "char_start": 324,
+          "utf16_end": 378,
+          "utf16_start": 324
+        },
+        "token_end": 82,
+        "token_start": 69,
+        "word_count": 11
+      },
+      {
+        "chapter_idx": 1,
+        "id": 5,
+        "paragraph_idx": 4,
+        "span": {
+          "byte_end": 463,
+          "byte_start": 383,
+          "char_end": 459,
+          "char_start": 379,
+          "utf16_end": 459,
+          "utf16_start": 379
+        },
+        "token_end": 98,
+        "token_start": 82,
+        "word_count": 14
+      }
+    ],
+    "source_format": "md",
+    "source_name": "02_markdown_chapters.md",
+    "text": "# Chapter One: Fog Over the Moor\n\nThe grey mist curled along the stone wall while Nora tightened her woolen coat. Ahead of her, the stone wall vanished into a thick veil of grey mist.\n\nShe adjusted her strap—feeling *completely* unprepared for the walk—and listened. A distant bell tolled twice.\n\n## Part II: The Gatehouse\n\nAt the iron gate, a cold wind rattled the rusty chain. Nora touched the rusty chain, surprised by the damp frost coating the iron gate.\n",
+    "warnings": []
+  },
+  "findings": [
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0001",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 25,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 25,
+        "n": 2,
+        "occurrence_index": 1,
+        "term": "grey mist",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 1 of 2 for 2-word phrase 'grey mist' (nearest repeat starts 25 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0001",
+      "kind": "phrase_echo",
+      "label": "Phrase 'grey mist' repeated 2x within 150 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 0,
+      "severity": "warning",
+      "span": {
+        "byte_end": 47,
+        "byte_start": 38,
+        "char_end": 47,
+        "char_start": 38,
+        "utf16_end": 47,
+        "utf16_start": 38
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0002",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 12,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 12,
+        "n": 3,
+        "occurrence_index": 1,
+        "term": "the stone wall",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 1 of 2 for 3-word phrase 'the stone wall' (nearest repeat starts 12 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0002",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the stone wall' repeated 2x within 150 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 0,
+      "severity": "warning",
+      "span": {
+        "byte_end": 75,
+        "byte_start": 61,
+        "char_end": 75,
+        "char_start": 61,
+        "utf16_end": 75,
+        "utf16_start": 61
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0003",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 47,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 47,
+        "occurrence_index": 1,
+        "term": "nora",
+        "window_words": 50
+      },
+      "explanation": "Occurrence 1 of 2 in a local echo cluster of 'nora' (nearest repeat is 47 words away; window: 50 words; global manuscript count: 2).",
+      "id": "rep-0003",
+      "kind": "word_echo",
+      "label": "'nora' repeated 2x within 50 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 0,
+      "severity": "notice",
+      "span": {
+        "byte_end": 86,
+        "byte_start": 82,
+        "char_end": 86,
+        "char_start": 82,
+        "utf16_end": 86,
+        "utf16_start": 82
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0002",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 12,
+        "global_count": 2,
+        "min_distance_words": 12,
+        "n": 3,
+        "occurrence_index": 2,
+        "term": "the stone wall",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 2 of 2 for 3-word phrase 'the stone wall' (nearest repeat starts 12 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0004",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the stone wall' repeated 2x within 150 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 1,
+      "severity": "warning",
+      "span": {
+        "byte_end": 142,
+        "byte_start": 128,
+        "char_end": 142,
+        "char_start": 128,
+        "utf16_end": 142,
+        "utf16_start": 128
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 0,
+      "cluster_id": "rep-c-0001",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 25,
+        "global_count": 2,
+        "min_distance_words": 25,
+        "n": 2,
+        "occurrence_index": 2,
+        "term": "grey mist",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 2 of 2 for 2-word phrase 'grey mist' (nearest repeat starts 25 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0005",
+      "kind": "phrase_echo",
+      "label": "Phrase 'grey mist' repeated 2x within 150 words",
+      "paragraph_idx": 1,
+      "sentence_idx": 1,
+      "severity": "warning",
+      "span": {
+        "byte_end": 182,
+        "byte_start": 173,
+        "char_end": 182,
+        "char_start": 173,
+        "utf16_end": 182,
+        "utf16_start": 173
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 1,
+      "cluster_id": "rep-c-0004",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 21,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 21,
+        "n": 3,
+        "occurrence_index": 1,
+        "term": "the iron gate",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 1 of 2 for 3-word phrase 'the iron gate' (nearest repeat starts 21 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0006",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the iron gate' repeated 2x within 150 words",
+      "paragraph_idx": 4,
+      "sentence_idx": 4,
+      "severity": "warning",
+      "span": {
+        "byte_end": 344,
+        "byte_start": 331,
+        "char_end": 340,
+        "char_start": 327,
+        "utf16_end": 340,
+        "utf16_start": 327
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 1,
+      "cluster_id": "rep-c-0005",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": 5,
+        "distance_prev_words": null,
+        "global_count": 2,
+        "min_distance_words": 5,
+        "n": 3,
+        "occurrence_index": 1,
+        "term": "the rusty chain",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 1 of 2 for 3-word phrase 'the rusty chain' (nearest repeat starts 5 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0007",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the rusty chain' repeated 2x within 150 words",
+      "paragraph_idx": 4,
+      "sentence_idx": 4,
+      "severity": "warning",
+      "span": {
+        "byte_end": 381,
+        "byte_start": 366,
+        "char_end": 377,
+        "char_start": 362,
+        "utf16_end": 377,
+        "utf16_start": 362
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 1,
+      "cluster_id": "rep-c-0003",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 47,
+        "global_count": 2,
+        "min_distance_words": 47,
+        "occurrence_index": 2,
+        "term": "nora",
+        "window_words": 50
+      },
+      "explanation": "Occurrence 2 of 2 in a local echo cluster of 'nora' (nearest repeat is 47 words away; window: 50 words; global manuscript count: 2).",
+      "id": "rep-0008",
+      "kind": "word_echo",
+      "label": "'nora' repeated 2x within 50 words",
+      "paragraph_idx": 4,
+      "sentence_idx": 5,
+      "severity": "notice",
+      "span": {
+        "byte_end": 387,
+        "byte_start": 383,
+        "char_end": 383,
+        "char_start": 379,
+        "utf16_end": 383,
+        "utf16_start": 379
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 1,
+      "cluster_id": "rep-c-0005",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 5,
+        "global_count": 2,
+        "min_distance_words": 5,
+        "n": 3,
+        "occurrence_index": 2,
+        "term": "the rusty chain",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 2 of 2 for 3-word phrase 'the rusty chain' (nearest repeat starts 5 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0009",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the rusty chain' repeated 2x within 150 words",
+      "paragraph_idx": 4,
+      "sentence_idx": 5,
+      "severity": "warning",
+      "span": {
+        "byte_end": 411,
+        "byte_start": 396,
+        "char_end": 407,
+        "char_start": 392,
+        "utf16_end": 407,
+        "utf16_start": 392
+      },
+      "uncertain": false
+    },
+    {
+      "analyzer": "repetition",
+      "chapter_idx": 1,
+      "cluster_id": "rep-c-0004",
+      "details": {
+        "cluster_count": 2,
+        "distance_next_words": null,
+        "distance_prev_words": 21,
+        "global_count": 2,
+        "min_distance_words": 21,
+        "n": 3,
+        "occurrence_index": 2,
+        "term": "the iron gate",
+        "window_words": 150
+      },
+      "explanation": "Occurrence 2 of 2 for 3-word phrase 'the iron gate' (nearest repeat starts 21 words away; window: 150 words; global manuscript count: 2).",
+      "id": "rep-0010",
+      "kind": "phrase_echo",
+      "label": "Phrase 'the iron gate' repeated 2x within 150 words",
+      "paragraph_idx": 4,
+      "sentence_idx": 5,
+      "severity": "warning",
+      "span": {
+        "byte_end": 462,
+        "byte_start": 449,
+        "char_end": 458,
+        "char_start": 445,
+        "utf16_end": 458,
+        "utf16_start": 445
+      },
+      "uncertain": false
+    }
+  ],
+  "meta": {
+    "config": {
+      "filter_stop_words_in_top_words": true,
+      "include_tokens": false,
+      "manual_chapter_paragraph_indices": [],
+      "paragraph_mode": "auto",
+      "repetition": {
+        "detect_phrases": true,
+        "enabled": true,
+        "excluded_words": [],
+        "ignore_stop_words": true,
+        "min_word_length": 4,
+        "phrase_max_n": 4,
+        "phrase_min_n": 2,
+        "phrase_window_words": 150,
+        "proximity_window_words": 50
+      },
+      "top_words_limit": 50
+    },
+    "engine_version": "0.1.0",
+    "lexicon_version": "none",
+    "rules_hash": "8c08bfe4ebec36b2c47e0cb6e26a371d5149595add77cefbb552160d88abceaf",
+    "schema_version": "1.0.0"
+  },
+  "repetition_clusters": [
+    {
+      "cluster_id": "rep-c-0001",
+      "finding_ids": [
+        "rep-0001",
+        "rep-0005"
+      ],
+      "global_count": 2,
+      "kind": "phrase_echo",
+      "min_distance_words": 25,
+      "occurrence_count": 2,
+      "term": "grey mist"
+    },
+    {
+      "cluster_id": "rep-c-0002",
+      "finding_ids": [
+        "rep-0002",
+        "rep-0004"
+      ],
+      "global_count": 2,
+      "kind": "phrase_echo",
+      "min_distance_words": 12,
+      "occurrence_count": 2,
+      "term": "the stone wall"
+    },
+    {
+      "cluster_id": "rep-c-0003",
+      "finding_ids": [
+        "rep-0003",
+        "rep-0008"
+      ],
+      "global_count": 2,
+      "kind": "word_echo",
+      "min_distance_words": 47,
+      "occurrence_count": 2,
+      "term": "nora"
+    },
+    {
+      "cluster_id": "rep-c-0004",
+      "finding_ids": [
+        "rep-0006",
+        "rep-0010"
+      ],
+      "global_count": 2,
+      "kind": "phrase_echo",
+      "min_distance_words": 21,
+      "occurrence_count": 2,
+      "term": "the iron gate"
+    },
+    {
+      "cluster_id": "rep-c-0005",
+      "finding_ids": [
+        "rep-0007",
+        "rep-0009"
+      ],
+      "global_count": 2,
+      "kind": "phrase_echo",
+      "min_distance_words": 5,
+      "occurrence_count": 2,
+      "term": "the rusty chain"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "stats": {
+    "chapters": [
+      {
+        "chapter_id": 0,
+        "finding_count": 5,
+        "findings_per_1000_words": 111.1111,
+        "mean_sentence_length": 11.25,
+        "median_sentence_length": 13.0,
+        "paragraph_count": 2,
+        "sentence_count": 4,
+        "title": "Chapter One: Fog Over the Moor",
+        "word_count": 45
+      },
+      {
+        "chapter_id": 1,
+        "finding_count": 5,
+        "findings_per_1000_words": 200.0,
+        "mean_sentence_length": 12.5,
+        "median_sentence_length": 12.5,
+        "paragraph_count": 1,
+        "sentence_count": 2,
+        "title": "Part II: The Gatehouse",
+        "word_count": 25
+      }
+    ],
+    "global": {
+      "byte_count": 464,
+      "chapter_count": 2,
+      "char_count": 460,
+      "paragraph_count": 3,
+      "paragraph_length": {
+        "count": 3,
+        "max": 28,
+        "mean": 23.3333,
+        "median": 25.0,
+        "min": 17,
+        "outlier_indices": [],
+        "outlier_threshold_high": 0.0,
+        "p10": 18.6,
+        "p25": 21.0,
+        "p75": 26.5,
+        "p90": 27.4,
+        "stddev": 4.6428
+      },
+      "sentence_count": 6,
+      "sentence_length": {
+        "count": 6,
+        "max": 14,
+        "mean": 11.6667,
+        "median": 13.0,
+        "min": 5,
+        "outlier_indices": [],
+        "outlier_threshold_high": 18.125,
+        "p10": 8.0,
+        "p25": 11.25,
+        "p75": 14.0,
+        "p90": 14.0,
+        "stddev": 3.1972
+      },
+      "unique_word_count": 48,
+      "word_count": 70
+    },
+    "top_words": [
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "chain"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "gate"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "grey"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "iron"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "mist"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "nora"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "rusty"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "stone"
+      },
+      {
+        "count": 2,
+        "per_1000_words": 28.5714,
+        "word": "wall"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "adjusted"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "ahead"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "along"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "bell"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "coat"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "coating"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "cold"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "completely"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "curled"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "damp"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "distant"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "feeling"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "frost"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "listened"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "rattled"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "strap"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "surprised"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "thick"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "tightened"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "tolled"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "touched"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "twice"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "unprepared"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "vanished"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "veil"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "walk"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "wind"
+      },
+      {
+        "count": 1,
+        "per_1000_words": 14.2857,
+        "word": "woolen"
+      }
+    ]
+  }
+}
